@@ -1,0 +1,6 @@
+{
+  "name": "SpeakBuddy AI",
+  "description": "A friendly, voice-first AI English learning companion for children aged 8–14 featuring real-time voice conversations, gentle grammar coaching, story time, and vocabulary building.",
+  "requestFramePermissions": ["microphone"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,149 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Fredoka", ui-rounded, ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Nunito", ui-rounded, ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --color-canvas: #fffbf2;
+  --color-surface: #ffffff;
+  --color-surface-muted: #f5efe3;
+  --color-line: #e8dcc8;
+  --color-ink: #251e4a;
+  --color-ink-muted: #5c547a;
+  --color-brand: #6347d9;
+  --color-brand-hover: #5034c2;
+  --color-brand-soft: #f0ecff;
+  --color-marigold: #a15c00;
+  --color-marigold-accent: #e89600;
+  --color-marigold-soft: #fff4d4;
+  --color-meadow: #0e8f7e;
+  --color-meadow-soft: #e6f6f3;
+  --color-story: #2d265a;
+  --color-story-soft: #eeebf9;
+}
+
+@layer base {
+  html {
+    background-color: var(--color-canvas);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    background-color: var(--color-canvas);
+    background-image:
+      radial-gradient(circle at 12% 8%, rgba(206, 194, 255, 0.34), transparent 38%),
+      radial-gradient(circle at 88% 12%, rgba(255, 224, 150, 0.32), transparent 36%),
+      radial-gradient(circle at 80% 85%, rgba(167, 232, 220, 0.28), transparent 40%);
+    background-attachment: fixed;
+    color: var(--color-ink);
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+
+  button:not(:disabled),
+  a[href] {
+    cursor: pointer;
+  }
+
+  button:focus-visible,
+  a:focus-visible,
+  input:focus-visible,
+  textarea:focus-visible,
+  select:focus-visible {
+    outline: 3px solid var(--color-brand);
+    outline-offset: 2px;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Tactile storybook button depth for young learners */
+.btn-story-primary {
+  box-shadow: 0 5px 0 #452ca8;
+}
+.btn-story-primary:hover {
+  box-shadow: 0 6px 0 #452ca8;
+  transform: translateY(-1px);
+}
+.btn-story-primary:active {
+  box-shadow: 0 2px 0 #452ca8;
+  transform: translateY(3px);
+}
+
+.btn-story-gold {
+  box-shadow: 0 5px 0 #b87300;
+}
+.btn-story-gold:hover {
+  box-shadow: 0 6px 0 #b87300;
+  transform: translateY(-1px);
+}
+.btn-story-gold:active {
+  box-shadow: 0 2px 0 #b87300;
+  transform: translateY(3px);
+}
+
+.card-storybook {
+  box-shadow: 0 6px 0 rgba(99, 71, 217, 0.07);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+@keyframes buddy-breathe {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 0.34;
+  }
+  50% {
+    transform: scale(1.18);
+    opacity: 0.1;
+  }
+}
+
+@keyframes float-gentle {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-7px);
+  }
+}
+
+@keyframes twinkle-star {
+  0%, 100% {
+    opacity: 0.35;
+    transform: scale(0.85);
+  }
+  50% {
+    opacity: 0.95;
+    transform: scale(1.12);
+  }
+}
+
+.animate-buddy-breathe {
+  animation: buddy-breathe 2.2s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+}
+
+.animate-float-gentle {
+  animation: float-gentle 4.2s ease-in-out infinite;
+}
+
+.animate-twinkle {
+  animation: twinkle-star 3.4s ease-in-out infinite;
+}
